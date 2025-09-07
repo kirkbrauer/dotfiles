@@ -1,0 +1,95 @@
+# Catppuccin-themed starship-jj configuration
+
+[general]
+# Use catppuccin mocha colors
+change_id_color = "#cba6f7" # mauve
+bookmark_color = "#89b4fa"  # blue
+conflict_color = "#f38ba8"  # red
+diverged_color = "#f9e2af"  # yellow
+
+[bookmarks]
+# Show bookmarks with @ prefix
+template = "@{{ bookmarks }}"
+max_display = 3
+
+[change]
+# Show short change ID
+template = "{{ change_id_short }}"
+length = 8
+
+[status]
+# Show conflict and divergence indicators
+show_conflicts = true
+show_diverged = true
+conflict_symbol = "⚠️"
+diverged_symbol = "⇕"
+
+[format]
+# Overall format: jj:changeid@bookmark status
+template = "jj:{{ change }}{{ bookmarks }}{{ status }}"
+
+module_separator = " "
+
+[[module]]
+type = "Symbol"
+symbol = "jj"
+color = "Green"
+
+[[module]]
+type = "Bookmarks"
+separator = " "
+color = "Magenta"
+behind_symbol = "⇡"
+
+[[module]]
+type = "Commit"
+max_length = 24
+
+[[module]]
+type = "State"
+separator = " "
+
+[module.conflict]
+disabled = false
+text = "(CONFLICT)"
+color = "Red"
+
+[module.divergent]
+disabled = false
+text = "(DIVERGENT)"
+color = "Cyan"
+
+[module.empty]
+disabled = false
+text = "(EMPTY)"
+color = "Yellow"
+
+[module.immutable]
+disabled = false
+text = "(IMMUTABLE)"
+color = "Yellow"
+
+[module.hidden]
+disabled = false
+text = "(HIDDEN)"
+color = "Yellow"
+
+[[module]]
+type = "Metrics"
+template = "[{changed} {added}{removed}]"
+color = "Magenta"
+
+[module.changed_files]
+prefix = ""
+suffix = ""
+color = "Cyan"
+
+[module.added_lines]
+prefix = "+"
+suffix = ""
+color = "Green"
+
+[module.removed_lines]
+prefix = "-"
+suffix = ""
+color = "Red"
